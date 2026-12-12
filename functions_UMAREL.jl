@@ -184,7 +184,7 @@ end
     i2 = convert(Int64, trunc(p1[2]))
     i3 = convert(Int64, trunc(p1[3]))
 
-    dvx2 = qm * cross_prod(vp2, pb) / vc
+    dvx2 = qm * cross_prod(vp2, pb) 
     if isnan(dvx2[1]) || isnan(dvx2[2]) || isnan(dvx2[3])   #...in case of some odd Nan numbers
         dvx2 .= 0.0
     end
@@ -342,7 +342,7 @@ end
         qm = Z * qe / (A * mp * γ)  #...mass, charge and gamma of the particle to be set here 
         iqm = 1 / (qm)
 
-        dvx = qm * cross_prod(vp, pb)#/vc   #....acceleration from Lorentz force
+        dvx = qm * cross_prod(vp, pb)   #....acceleration from Lorentz force
         @fastmath p[11, i] = sqrt(pb[1]^2 + pb[2]^2 + pb[3]^2)
         rl = iqm / p[11, i]
 
